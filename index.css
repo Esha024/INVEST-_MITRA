@@ -1,0 +1,33 @@
+import os
+import re
+import glob
+
+def process_file(filepath):
+    with open(filepath, 'r', encoding='utf-8') as f:
+        content = f.read()
+    
+    # Replace literal '$' with '₹'
+    # Use negative lookahead to ignore '${' which is used for template literals
+    new_content = re.sub(r'\$(?!\{)', '₹', content)
+    
+    # Replace 'USD' with 'INR'
+    new_content = new_content.replace('USD', 'INR')
+    
+    # Optional: replace some specific format strings if they explicitly format as USD
+    new_content = new_content.replace("currency: 'USD'", "currency: 'INR'")
+
+    if 'en-US' in new_content and 'currency:' in new_content:
+        new_content = new_content.replace("'en-US'", "'en-IN'")
+
+    if content != new_content:
+        with open(filepath, 'w', encoding='utf-8') as f:
+            f.write(new_content)
+        print(f"Updated {filepath}")
+
+def main():
+    src_dir = r"c:\Users\Asus\Downloads\frontend\frontend\src"
+    for filepath in glob.glob(os.path.join(src_dir, '**', '*.jsx'), recursive=True):
+        process_file(filepath)
+
+if __name__ == '__main__':
+    main()

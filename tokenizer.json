@@ -1,0 +1,374 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { User, Mail, Phone, Calendar, CreditCard, Building, ShieldCheck, CheckCircle, ArrowRight, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+const DematRegistrationPage = () => {
+    const navigate = useNavigate();
+    const [step, setStep] = useState(1);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isSuccess, setIsSuccess] = useState(false);
+
+    const [formData, setFormData] = useState({
+        fullName: '',
+        email: '',
+        phone: '',
+        dob: '',
+        pan: '',
+        aadhar: '',
+        accountNo: '',
+        ifsc: ''
+    });
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleNext = () => setStep(prev => prev + 1);
+    const handleBack = () => setStep(prev => prev - 1);
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+
+        // Mock API submission delay
+        setTimeout(() => {
+            setIsSubmitting(false);
+            setIsSuccess(true);
+        }, 2000);
+    };
+
+    if (isSuccess) {
+        return (
+            <div className="demat-page-container">
+                <motion.div className="success-modal glass" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+                    <div className="success-icon-wrapper">
+                        <CheckCircle size={64} color="#10b981" />
+                    </div>
+                    <h2>Application Submitted!</h2>
+                    <p>Your Demat Account application has been successfully submitted for verification. You will receive an email confirmation shortly.</p>
+                    <button className="primary-btn" onClick={() => navigate('/dashboard')} style={{ marginTop: '20px' }}>
+                        Return to Dashboard
+                    </button>
+                </motion.div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="demat-page-container">
+            <button className="back-btn" onClick={() => navigate(-1)}><ArrowLeft size={18} /> Back</button>
+
+            <motion.div className="demat-form-card glass" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+
+                <div className="demat-header">
+                    <h2>Open Demat Account</h2>
+                    <p>Complete your KYC to start trading instantly.</p>
+
+                    <div className="stepper">
+                        <div className={`step ${step >= 1 ? 'active' : ''}`}>1. Personal</div>
+                        <div className="step-line"></div>
+                        <div className={`step ${step >= 2 ? 'active' : ''}`}>2. KYC</div>
+                        <div className="step-line"></div>
+                        <div className={`step ${step >= 3 ? 'active' : ''}`}>3. Bank</div>
+                    </div>
+                </div>
+
+                <form onSubmit={step === 3 ? handleSubmit : (e) => { e.preventDefault(); handleNext(); }}>
+                    <AnimatePresence mode="wait">
+
+                        {/* STEP 1: Personal Details */}
+                        {step === 1 && (
+                            <motion.div
+                                className="form-step"
+                                key="step1"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                            >
+                                <div className="input-group">
+                                    <label>Full Name (As per PAN)</label>
+                                    <div className="input-icon-wrapper">
+                                        <User size={18} className="input-icon" />
+                                        <input type="text" name="fullName" placeholder="John Doe" required value={formData.fullName} onChange={handleChange} />
+                                    </div>
+                                </div>
+                                <div className="input-group">
+                                    <label>Email Address</label>
+                                    <div className="input-icon-wrapper">
+                                        <Mail size={18} className="input-icon" />
+                                        <input type="email" name="email" placeholder="john@example.com" required value={formData.email} onChange={handleChange} />
+                                    </div>
+                                </div>
+                                <div className="input-group">
+                                    <label>Phone Number</label>
+                                    <div className="input-icon-wrapper">
+                                        <Phone size={18} className="input-icon" />
+                                        <input type="tel" name="phone" placeholder="+91 9876543210" required value={formData.phone} onChange={handleChange} />
+                                    </div>
+                                </div>
+                                <div className="input-group">
+                                    <label>Date of Birth</label>
+                                    <div className="input-icon-wrapper">
+                                        <Calendar size={18} className="input-icon" />
+                                        <input type="date" name="dob" required value={formData.dob} onChange={handleChange} />
+                                    </div>
+                                </div>
+                            </motion.div>
+                        )}
+
+                        {/* STEP 2: KYC Details */}
+                        {step === 2 && (
+                            <motion.div
+                                className="form-step"
+                                key="step2"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                            >
+                                <div className="input-group">
+                                    <label>PAN Card Number</label>
+                                    <div className="input-icon-wrapper">
+                                        <CreditCard size={18} className="input-icon" />
+                                        <input type="text" name="pan" placeholder="ABCDE1234F" style={{ textTransform: 'uppercase' }} required value={formData.pan} onChange={handleChange} />
+                                    </div>
+                                </div>
+                                <div className="input-group">
+                                    <label>Aadhar Number</label>
+                                    <div className="input-icon-wrapper">
+                                        <ShieldCheck size={18} className="input-icon" />
+                                        <input type="text" name="aadhar" placeholder="1234 5678 9012" required value={formData.aadhar} onChange={handleChange} />
+                                    </div>
+                                </div>
+                            </motion.div>
+                        )}
+
+                        {/* STEP 3: Bank Details */}
+                        {step === 3 && (
+                            <motion.div
+                                className="form-step"
+                                key="step3"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                            >
+                                <div className="input-group">
+                                    <label>Bank Account Number</label>
+                                    <div className="input-icon-wrapper">
+                                        <Building size={18} className="input-icon" />
+                                        <input type="text" name="accountNo" placeholder="0000 0000 0000" required value={formData.accountNo} onChange={handleChange} />
+                                    </div>
+                                </div>
+                                <div className="input-group">
+                                    <label>IFSC Code</label>
+                                    <div className="input-icon-wrapper">
+                                        <Building size={18} className="input-icon" />
+                                        <input type="text" name="ifsc" placeholder="SBIN0001234" style={{ textTransform: 'uppercase' }} required value={formData.ifsc} onChange={handleChange} />
+                                    </div>
+                                </div>
+                            </motion.div>
+                        )}
+
+                    </AnimatePresence>
+
+                    <div className="form-actions">
+                        {step > 1 && (
+                            <button type="button" className="secondary-btn" onClick={handleBack}>
+                                Back
+                            </button>
+                        )}
+
+                        {step < 3 ? (
+                            <button type="submit" className="primary-btn next-btn">
+                                Proceed <ArrowRight size={16} />
+                            </button>
+                        ) : (
+                            <button type="submit" className="primary-btn submit-btn" disabled={isSubmitting}>
+                                {isSubmitting ? 'Verifying...' : 'Submit Application'}
+                            </button>
+                        )}
+                    </div>
+                </form>
+            </motion.div>
+
+            <style dangerouslySetInnerHTML={{
+                __html: `
+                .demat-page-container {
+                    min-height: 100vh;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 80px 20px 20px;
+                    background: var(--bg-main);
+                }
+                .back-btn {
+                    position: absolute;
+                    top: 100px;
+                    left: 40px;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    background: transparent;
+                    border: none;
+                    color: var(--text-secondary);
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.2s;
+                }
+                .back-btn:hover { color: var(--primary-color); transform: translateX(-4px); }
+                
+                .demat-form-card {
+                    width: 100%;
+                    max-width: 550px;
+                    padding: 40px;
+                    border-radius: 20px;
+                    background: var(--bg-card);
+                    border: 1px solid var(--border-glass);
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+                }
+                .demat-header {
+                    text-align: center;
+                    margin-bottom: 30px;
+                }
+                .demat-header h2 {
+                    color: var(--text-main);
+                    font-size: 1.8rem;
+                    margin-bottom: 8px;
+                }
+                .demat-header p {
+                    color: var(--text-secondary);
+                    font-size: 0.95rem;
+                }
+                .stepper {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-top: 25px;
+                    gap: 15px;
+                }
+                .step {
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: var(--text-secondary);
+                    padding: 6px 12px;
+                    border-radius: 20px;
+                    background: rgba(100, 116, 139, 0.1);
+                    transition: all 0.3s;
+                }
+                .step.active {
+                    color: #fff;
+                    background: var(--primary-color);
+                    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+                }
+                .step-line {
+                    width: 40px;
+                    height: 2px;
+                    background: var(--border-glass);
+                }
+                .form-step {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                }
+                .input-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                }
+                .input-group label {
+                    font-size: 0.9rem;
+                    font-weight: 600;
+                    color: var(--text-secondary);
+                }
+                .input-icon-wrapper {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                }
+                .input-icon {
+                    position: absolute;
+                    left: 14px;
+                    color: var(--text-secondary);
+                }
+                .input-icon-wrapper input {
+                    width: 100%;
+                    padding: 14px 14px 14px 40px;
+                    border-radius: 12px;
+                    border: 1px solid var(--border-glass);
+                    background: rgba(100, 116, 139, 0.05);
+                    color: var(--text-main);
+                    font-size: 1rem;
+                    transition: all 0.2s;
+                }
+                .input-icon-wrapper input:focus {
+                    outline: none;
+                    border-color: var(--primary-color);
+                    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+                }
+                .form-actions {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 15px;
+                    margin-top: 30px;
+                }
+                .primary-btn, .secondary-btn {
+                    padding: 12px 24px;
+                    border-radius: 12px;
+                    font-weight: 600;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: all 0.2s;
+                    border: none;
+                }
+                .primary-btn {
+                    background: var(--primary-color);
+                    color: white;
+                    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+                }
+                .primary-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+                }
+                .primary-btn:disabled {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                    transform: none;
+                }
+                .secondary-btn {
+                    background: transparent;
+                    color: var(--text-secondary);
+                    border: 1px solid var(--border-glass);
+                }
+                .secondary-btn:hover {
+                    background: rgba(100, 116, 139, 0.1);
+                    color: var(--text-main);
+                }
+                .success-modal {
+                    text-align: center;
+                    padding: 50px;
+                    border-radius: 20px;
+                    max-width: 500px;
+                }
+                .success-icon-wrapper {
+                    margin-bottom: 20px;
+                    display: inline-block;
+                }
+                .success-modal h2 {
+                    color: var(--text-main);
+                    margin-bottom: 10px;
+                    font-size: 1.8rem;
+                }
+                .success-modal p {
+                    color: var(--text-secondary);
+                    line-height: 1.6;
+                }
+            `}} />
+        </div>
+    );
+};
+
+export default DematRegistrationPage;

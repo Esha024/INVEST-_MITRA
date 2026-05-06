@@ -1,0 +1,182 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { BookOpen, TrendingUp, BarChart, ShieldAlert, Zap, Globe, Cpu, Target } from 'lucide-react';
+
+const EducationalPage = () => {
+  const resources = [
+    {
+      title: "Market Fundamentals",
+      description: "Master the core principles of capital markets, valuation metrics, and the mechanics of global stock exchanges.",
+      icon: <Globe size={32} />,
+      color: "#3b82f6",
+      tag: "Beginner"
+    },
+    {
+      title: "Algorithmic Trading",
+      description: "Explore how machine learning models like LSTM and Linear Regression drive institutional-grade predictive analytics.",
+      icon: <Cpu size={32} />,
+      color: "#10b981",
+      tag: "AI & ML"
+    },
+    {
+      title: "Quantitative Analysis",
+      description: "Deep dive into statistical indicators, moving averages, and volatility clusters to identify high-probability trades.",
+      icon: <BarChart size={32} />,
+      color: "#f59e0b",
+      tag: "Pro"
+    },
+    {
+      title: "Capital Preservation",
+      description: "Implement institutional risk management frameworks to safeguard your portfolio during high market turbulence.",
+      icon: <ShieldAlert size={32} />,
+      color: "#ef4444",
+      tag: "Strategy"
+    }
+  ];
+
+  return (
+    <div className="edu-container">
+      <motion.div
+        className="edu-header"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <div className="header-badge"><Zap size={14} /> LEARN FROM THE BEST</div>
+        <h1>Invest Mitra Academy</h1>
+        <p>Elevate your trading intelligence with our curated collection of expert-led financial resources.</p>
+      </motion.div>
+
+      <div className="edu-grid">
+        {resources.map((res, index) => (
+          <motion.div
+            key={index}
+            className="edu-card glass"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            whileHover={{ y: -10 }}
+          >
+            <div className="card-top">
+              <div className="icon-wrapper" style={{ background: `${res.color}15`, color: res.color }}>
+                {res.icon}
+              </div>
+              <span className="resource-tag" style={{ color: res.color, background: `${res.color}10` }}>{res.tag}</span>
+            </div>
+            <h3>{res.title}</h3>
+            <p>{res.description}</p>
+            <div className="card-footer">
+              <button className="read-btn">Start Learning</button>
+              <span className="reading-time">12 min read</span>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.div
+        className="edu-footer-cta glass"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+      >
+        <div className="cta-content">
+          <Target size={40} color="#3b82f6" />
+          <div className="cta-text">
+            <h3>Ready to Put Theory into Practice?</h3>
+            <p>Our real-time simulator provides the perfect environment to test your new strategies risk-free.</p>
+          </div>
+        </div>
+        <button className="cta-btn">Open Simulator</button>
+      </motion.div>
+
+      <style dangerouslySetInnerHTML={{
+        __html: `
+                .edu-container {
+                    padding: 120px 2rem 80px;
+                    max-width: 1300px;
+                    margin: 0 auto;
+                    min-height: 100vh;
+                }
+                .edu-header { text-align: center; margin-bottom: 5rem; }
+                .header-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 0.7rem;
+                    font-weight: 800;
+                    color: var(--primary-color);
+                    letter-spacing: 0.15em;
+                    margin-bottom: 1.5rem;
+                    background: rgba(59, 130, 246, 0.1);
+                    padding: 6px 16px;
+                    border-radius: 20px;
+                }
+                .edu-header h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; }
+                .edu-header p { color: var(--text-secondary); font-size: 1.2rem; max-width: 650px; margin: 0 auto; line-height: 1.6; }
+
+                .edu-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                    gap: 2.5rem;
+                    margin-bottom: 5rem;
+                }
+                .edu-card {
+                    padding: 2.5rem;
+                    border-radius: 32px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1.5rem;
+                    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+                .edu-card:hover { border-color: rgba(255,255,255,0.1); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5); }
+                
+                .card-top { display: flex; justify-content: space-between; align-items: center; }
+                .icon-wrapper {
+                    width: 64px; height: 64px;
+                    border-radius: 20px;
+                    display: flex; align-items: center; justify-content: center;
+                }
+                .resource-tag { font-size: 0.65rem; font-weight: 900; padding: 4px 12px; border-radius: 6px; letter-spacing: 0.05em; }
+
+                .edu-card h3 { font-size: 1.6rem; font-weight: 800; color: var(--text-main); }
+                .edu-card p { color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem; }
+                
+                .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border-glass); }
+                .read-btn { color: var(--text-main); font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+                .read-btn:hover { color: var(--primary-color); }
+                .reading-time { font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; }
+
+                .edu-footer-cta {
+                    padding: 3rem;
+                    border-radius: 32px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 2rem;
+                    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(30, 41, 59, 0.4) 100%);
+                }
+                .cta-content { display: flex; align-items: center; gap: 2rem; }
+                .cta-text h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+                .cta-text p { color: var(--text-secondary); font-weight: 500; font-size: 1rem; }
+                .cta-btn { 
+                    padding: 1rem 2.5rem; 
+                    border-radius: 16px; 
+                    background: var(--primary-color); 
+                    color: white; 
+                    font-weight: 800; 
+                    font-size: 1.1rem; 
+                    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+                    transition: all 0.3s;
+                    flex-shrink: 0;
+                }
+                .cta-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+                @media (max-width: 900px) { 
+                    .edu-footer-cta { flex-direction: column; text-align: center; }
+                    .cta-content { flex-direction: column; gap: 1rem; }
+                }
+            `}} />
+    </div>
+  );
+};
+
+export default EducationalPage;

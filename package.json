@@ -1,0 +1,38 @@
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+import torch
+import os
+
+MODEL_PATH = "financial_sentiment_model"
+
+try:
+    # First try the user's explicit relative path
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
+except Exception as e:
+    print(f"Local model not found at '{MODEL_PATH}'. Downloading ProsusAI/finbert from HuggingFace...")
+    # Fallback to the canonical public FinBERT repo
+    MODEL_PATH = "ProsusAI/finbert"
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
+
+labels = ["NEGATIVE", "NEUTRAL", "POSITIVE"]
+
+def predict_sentiment(text):
+
+    inputs = tokenizer(
+        text,
+        return_tensors="pt",
+        truncation=True,
+        padding=True,
+        max_length=512
+    )
+
+    with torch.no_grad():
+        outputs = model(**inputs)
+
+    probs = torch.nn.functional.softmax(outputs.logits, dim=1)
+
+    score = torch.max(probs).item()
+    label_id = torch.argmax(probs).item()
+
+    return labels[label_id], float(score)
